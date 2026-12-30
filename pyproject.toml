@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wotatrace"
+version = "0.1.0"
+description = "Turn glowstick footage into continuous light trails and reusable motion tracks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["av>=18,<19", "numpy>=2,<3", "opencv-python>=4.10,<6", "scipy>=1.13,<2", "Pillow>=10", "pygame>=2.6,<3"]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.4"]
+dev = ["pytest>=8","ruff>=0.9"]
+
+[project.scripts]
+wotatrace = "wotatrace.cli:main"
+
+[tool.setuptools]
+packages = ["wotatrace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["wotatrace.light.Look", "wotatrace.tracking.Detection", "Detection"]
+
+[tool.ruff.lint.per-file-ignores]
+"blender/wotatrace_import.py" = ["E402"]  # Blender addon metadata before bpy
